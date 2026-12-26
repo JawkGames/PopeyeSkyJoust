@@ -7,3 +7,13 @@
 
 #pad svg{width:34px;height:34px;display:block;margin:auto;filter:drop-shadow(0 2px 1px #17324788)}
 #controls{display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;left:13px;right:13px;bottom:max(28px,calc(env(safe-area-inset-bottom) + 17px))}#moves{display:flex;gap:8px;pointer-events:none}#moves button,#air button{pointer-events:auto;border:1px solid #e7f5e3c2;background:linear-gradient(150deg,#b8ecf17d,#275771be);box-shadow:0 4px #102d437e,inset 0 1px 5px #f5ffff60;border-radius:17px;color:#fff3da;font-weight:900}#moves button{height:63px;width:62px;font-size:28px}#air{display:flex;gap:7px;align-items:flex-end;pointer-events:none}#air button{width:61px;height:63px;display:flex;align-items:center;justify-content:center;flex-direction:column}#air button b{font-size:25px;line-height:1}#air button small{font-size:9px;letter-spacing:.07em}#air button.flap{height:78px;width:72px;background:linear-gradient(#e7c683bf,#b2763dac);border-color:#fff2be}#air button.dive{background:linear-gradient(#95bed4bd,#3b6b91bb)}#power{position:absolute;right:0;bottom:88px;width:72px;height:53px;border-radius:15px!important;font-size:13px}#power span{font-size:22px}#power small{font-size:8px}#controls button.pressed{transform:translateY(2px);filter:brightness(1.25)}
+
+/* Jawk Games: existing cover, progress-driven colour reveal, browser-only fullscreen. */
+#jawk-loading-cover{position:relative;width:min(88vw,430px);aspect-ratio:16/9;margin:0 auto;overflow:hidden;border:1px solid #fff2c799;border-radius:18px;background:#182d3d;--load:0%}
+#jawk-loading-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#jawk-loading-cover .mono{filter:grayscale(1)}#jawk-loading-cover .colour{clip-path:inset(0 calc(100% - var(--load)) 0 0)}
+#jawk-fullscreen{position:fixed;z-index:8;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:44px;height:44px;border-radius:12px;border:1px solid #e7e8d3a8;background:linear-gradient(#527e84,#173d54);color:#fff3d8;font-size:28px;line-height:1;box-shadow:0 3px 8px #102b435c;touch-action:manipulation}
+#jawk-fullscreen[aria-pressed="true"]{background:linear-gradient(#527e84,#28745c)}
+#jawk-fullscreen:focus-visible{outline:2px solid #fff8ad;outline-offset:2px}
+.jawk-native #jawk-fullscreen{display:none!important}
+.jawk-language-list{display:grid;gap:9px}.jawk-language-list button{min-height:44px}
