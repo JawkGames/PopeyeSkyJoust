@@ -51,6 +51,7 @@ export class Hero {
         this.leg("L", S * 0.95 * k + 0.12, max(0, -Co) * 1.45 * k + 0.12, 0, S * -0.25); this.leg("R", -S * 0.95 * k + 0.12, max(0, Co) * 1.45 * k + 0.12, 0, S * 0.25);
         this.arm("L", S * 0.95 * k, 0.12, 1.25 + S * 0.25); this.arm("R", -S * 0.95 * k, 0.12, 1.25 - S * 0.25);
         this.set("hips", 0.1, S * 0.2 * k); this.set("spine", 0.12, -S * 0.18 * k); this.set("chest", 0.06, -S * 0.22 * k); this.set("head", -0.2, S * 0.16 * k, 0); lift = abs(Co) * 0.075 * k; rate = 26; break; }
+      case "ride": {const f=sin(t*9)*.08, lean=clamp((h.vy||0)*.016,-.16,.16);this.leg("L",.36,.58,.13,.26);this.leg("R",.36,.58,.13,.26);this.arm("L",-.98+f,.32,1.2);this.arm("R",-.98-f,.32,1.2);this.set("spine",.16+lean);this.set("head",-.14-lean*.7);lift=-.035+sin(t*4)*.012;rate=18;break;}
       case "jump": this.leg("L", 1.05, 1.35, 0.08, 0.3); this.leg("R", -0.35, 0.5, 0.05, 0.5); this.arm("L", -0.6, 0.35, 0.9); this.arm("R", -2.75, 0.2, 0.35); this.set("spine", -0.08); this.set("head", -0.28); rate = 22; break;
       case "fall": { const w = sin(t * 17) * 0.2; this.leg("L", 0.55, 0.75, 0.14, 0.4); this.leg("R", -0.15, 0.55, 0.14, 0.4); this.arm("L", -0.4 + w, 1.75, 0.5); this.arm("R", -0.4 - w, 1.75, 0.5); this.set("spine", 0.14); this.set("head", 0.24); break; }
       case "float": { const w = sin(t * 9) * 0.25; this.leg("L", 0.3 + w, 0.5, 0.3, 0.6); this.leg("R", 0.1 - w, 0.7, 0.3, 0.6); this.arm("L", -0.2, 2.1 + w, 0.3); this.arm("R", -0.2, 2.1 - w, 0.3); this.set("head", -0.3); break; }
