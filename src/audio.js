@@ -1,0 +1,9 @@
+// Original airy arcade cues and instrumental, no sampled soundtrack.
+let ctx,master,music,fx,mode=0,duck=false,beat=0;
+const seq=[0,7,2,9,4,12,7,14,5,9,3,11,2,7,12,4],roots=[48,55,53,50];
+function note(n,dt=.14,v=.08,type="triangle",gain=fx,delay=0){if(!ctx||!gain)return;const t=ctx.currentTime+delay,o=ctx.createOscillator(),a=ctx.createGain();o.type=type;o.frequency.value=440*2**((n-69)/12);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(v,t+.012);a.gain.exponentialRampToValueAtTime(.0001,t+dt);o.connect(a);a.connect(gain);o.start(t);o.stop(t+dt+.02)}
+function tick(){if(!ctx||mode)return;const r=roots[Math.floor(beat/8)%4];note(r+seq[beat%16]+12,.19,.045,"triangle",music);if(beat%4===0)note(r-12,.25,.05,"sine",music);beat++}
+export function audioStart(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();music=ctx.createGain();fx=ctx.createGain();music.connect(master);fx.connect(master);master.connect(ctx.destination);master.gain.value=.72;setInterval(tick,265);audioMode(mode)}catch{}}if(ctx?.state==="suspended")ctx.resume().catch(()=>{})}
+export function audioMode(m){mode=m;if(ctx){music.gain.value=mode?0:duck?.07:.25;fx.gain.value=mode===2?0:duck?.08:.72}}
+export function audioDuck(v){duck=v;audioMode(mode)}
+export function cue(k){if(mode===2)return;switch(k){case"flap":note(56,.10,.055,"sine");break;case"land":note(43,.1,.07);break;case"tag":note(64,.14,.11);note(76,.18,.08,"triangle",fx,.08);break;case"pennant":note(83,.18,.10);break;case"power":note(51,.21,.11);note(75,.27,.10,"triangle",fx,.12);break;case"hit":case"fall":note(34,.24,.13,"sawtooth");break;case"win":[60,65,71,78].forEach((n,i)=>note(n,.32,.10,"triangle",fx,i*.10));break;case"lost":case"timeout":note(41,.33,.11);note(33,.5,.09,"triangle",fx,.22);break}}
